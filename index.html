@@ -244,6 +244,24 @@ button:active{transform:scale(.98)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
+
+/* Extra group-chat features */
+#replyStrip{display:flex;align-items:center;gap:10px;padding:8px 12px;margin:0 0 9px;border-inline-start:4px solid #c99b42;background:#f4efe2;border-radius:12px;color:#4c5e53;font-size:12px}
+#replyStrip span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#replyStrip button{padding:3px 8px;background:transparent;color:#6e756c}
+.replyQuote{padding:7px 10px;margin:0 0 7px;border-inline-start:3px solid #c99b42;background:rgba(213,166,75,.12);border-radius:8px;font-size:12px;color:#68766d;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine .replyQuote{color:#e2eee8;background:rgba(255,255,255,.12)}
+.replyQuote b{display:block;color:#98722c;margin-bottom:2px}
+#toLatest{position:fixed;z-index:8;bottom:95px;inset-inline-end:18px;width:46px;height:46px;padding:0;border-radius:50%;background:#176b5d;color:white;font-size:23px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.dayDivider{align-self:center;padding:5px 13px;border-radius:20px;background:rgba(255,253,248,.9);border:1px solid #e5dfd2;color:#78857b;font-size:11px;margin:7px 0}
+.msgtools{display:flex;gap:9px;justify-content:flex-end;margin-top:4px;opacity:.62}
+.msgtools button{padding:1px 3px;background:transparent;color:inherit;font-size:11px;border-radius:5px}
+.msgtools button:hover{opacity:1;text-decoration:underline}
+@media(max-width:480px){#toLatest{bottom:88px;inset-inline-end:12px}}
+:root[data-theme="dark"] body{background:#101c1b;color:#e4eee8}
+:root[data-theme="dark"] #replyStrip,:root[data-theme="dark"] .dayDivider{background:#1d302c;color:#d7e4dc;border-color:#30463d}
+:root[data-theme="dark"] .replyQuote{color:#d5e3da}
+
 </style>
 </head>
 <body>
@@ -260,6 +278,7 @@ button:active{transform:scale(.98)}
       </svg>
     </button>
     <div class="menu" id="menu" hidden>
+      <button class="mi" id="themeBtn" type="button"><span>🌙</span><span id="themeLabel">الوضع الليلي</span></button>
       <button class="mi" id="avBtn" type="button"><span class="av" id="avMini">؟</span><span>تغيير الصورة</span></button>
       <button class="mi" id="nameBtn" type="button"><span>👤</span><span>الاسم: <b id="who">الاسم</b></span></button>
       <button class="mi" id="uidBtn" type="button" hidden><span>🆔</span><span>معرّفي: <small id="myUid" style="user-select:all;word-break:break-all"></small></span></button>
@@ -280,6 +299,7 @@ button:active{transform:scale(.98)}
   </div>
 </div>
 <div class="bar" id="chatBar" hidden>
+  <div id="replyStrip" hidden><span id="replyLabel"></span><button id="cancelReply" type="button" aria-label="إلغاء الرد">✕</button></div>
   <div id="emo"></div>
   <form class="box" id="chat">
     <div class="field">
@@ -290,6 +310,7 @@ button:active{transform:scale(.98)}
     <button id="send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
   </form>
 </div>
+<button id="toLatest" type="button" hidden aria-label="الانتقال إلى أحدث الرسائل">↓</button>
 <div id="lightbox" hidden role="dialog" aria-label="عرض الصورة"><button type="button" id="lightClose" aria-label="إغلاق">✕</button><img id="lightImg" alt="الصورة بالحجم الكامل"></div>
 <div id="panel" hidden><div class="pbox"><div class="pt"><b id="ptitle">لوحة التحكم</b><button class="ic" id="pclose" type="button" aria-label="إغلاق">✕</button></div><div id="plist"></div><div class="pnote" id="pnote"></div></div></div>
 <input type="file" id="avFile" accept="image/*" hidden>
@@ -314,10 +335,13 @@ var OWNER_UID = ""; // مهم: ضع UID الخاص بك هنا بعد أول د�
 (function(){
   var $=function(i){return document.getElementById(i);};
   var list=$('list'),statusEl=$('status'),joinEl=$('join'),chatBar=$('chatBar'),nickEl=$('nick'),txt=$('txt'),who=$('who'),avMini=$('avMini'),emo=$('emo');
-  var lastPost=0,name='',myId='',avatar='',db=null,user=null,isOwner=false,roles={},mutes={},pin=null,panelMode='',lastDocs=[],searchTerm='',RK={owner:3,super:2,admin:1},LBL={owner:'👑 مدير',super:'⭐ سوبر',admin:'🛡️ أدمن'};
+  var lastPost=0,name='',myId='',avatar='',db=null,user=null,isOwner=false,roles={},mutes={},pin=null,panelMode='',lastDocs=[],searchTerm='',replyTo=null,nearBottom=true,RK={owner:3,super:2,admin:1},LBL={owner:'👑 مدير',super:'⭐ سوبر',admin:'🛡️ أدمن'};
   var palette=['#d9480f','#2b8a3e','#1971c2','#9c36b5','#c2255c','#0b7285','#e67700'];
   function colorFor(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return palette[h%palette.length];}
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||'';localStorage.setItem(k,v);}catch(e){return '';}}
+  var savedTheme=ls('gc_theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.setAttribute('data-theme',savedTheme);
+  function applyThemeLabel(){var dark=document.documentElement.getAttribute('data-theme')==='dark';$('themeLabel').textContent=dark?'الوضع النهاري':'الوضع الليلي';$('themeBtn').firstElementChild.textContent=dark?'☀️':'🌙';}
+  $('themeBtn').onclick=function(){var dark=document.documentElement.getAttribute('data-theme')==='dark';var next=dark?'light':'dark';document.documentElement.setAttribute('data-theme',next);ls('gc_theme',next);applyThemeLabel();};applyThemeLabel();
   name=ls('gc_name');myId=ls('gc_id');avatar=ls('gc_av');
   if(!myId){myId=Math.random().toString(36).slice(2,10);ls('gc_id',myId);}
   function isImg(s){return typeof s==='string'&&s.length<350000&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/.test(s);}
@@ -362,8 +386,8 @@ var OWNER_UID = ""; // مهم: ضع UID الخاص بك هنا بعد أول د�
     lastDocs=docs;list.textContent='';
     var visible=docs.filter(function(d){var m=d.data(),q=searchTerm;if(!q)return true;return String(m.text||'').toLowerCase().indexOf(q)>=0||String(m.name||'').toLowerCase().indexOf(q)>=0;});
     if(!visible.length){var e=document.createElement('div');e.className='empty';e.textContent=searchTerm?'ما لكيت رسائل تطابق البحث.':'ماكو رسائل لسه. كون أول واحد يكتب!';list.appendChild(e);return;}
-    visible.forEach(function(d){
-      var m=Object.assign({},d.data());if(!m.uid)return;m.uid=String(m.uid);m.name=String(m.name||'').slice(0,20);m.text=String(m.text||'').slice(0,500);if(mutes[m.uid]&&mutes[m.uid].type==='ban'&&!canMod())return;var row=document.createElement('div');
+    var lastDay='';visible.forEach(function(d){
+      var m=Object.assign({},d.data());var dayKey=new Date(Number(m.t)||Date.now()).toLocaleDateString('ar-IQ');if(dayKey!==lastDay){var sep=document.createElement('div');sep.className='dayDivider';sep.textContent=dayKey;list.appendChild(sep);lastDay=dayKey;}if(!m.uid)return;m.uid=String(m.uid);m.name=String(m.name||'').slice(0,20);m.text=String(m.text||'').slice(0,500);if(mutes[m.uid]&&mutes[m.uid].type==='ban'&&!canMod())return;var row=document.createElement('div');
       row.className='row'+(m.uid===myId?' mine':'');
       var a=document.createElement('span');a.className='av big';paintAv(a,m.av,String(m.name||''));
       var el=document.createElement('div');el.className='msg';
@@ -371,6 +395,7 @@ var OWNER_UID = ""; // مهم: ضع UID الخاص بك هنا بعد أول د�
       var rl=roles[m.uid];if(rl){var bg=document.createElement('span');bg.className='bdg '+(rl==='super'?'s':rl==='admin'?'a':'');bg.textContent=LBL[rl]||'';an.appendChild(bg);}
       addActs(an,d.id,m);
       el.appendChild(an);
+      if(m.reply&&m.reply.text){var q=document.createElement('div');q.className='replyQuote';var qb=document.createElement('b');qb.textContent='رد على '+String(m.reply.name||'عضو');q.appendChild(qb);var qt=document.createElement('span');qt.textContent=String(m.reply.text).slice(0,180);q.appendChild(qt);el.appendChild(q);}
       if(m.text){var b=document.createElement('div');b.textContent=String(m.text);el.appendChild(b);}
       if(isImg(m.img)){var im=document.createElement('img');im.src=m.img;im.alt='صورة مرسلة';im.loading='lazy';im.onclick=function(){openImage(m.img);};el.appendChild(im);}
       var tm=document.createElement('time');tm.className='msgtime';tm.textContent=fmt(Number(m.t)||Date.now());el.appendChild(tm);
@@ -382,16 +407,19 @@ var OWNER_UID = ""; // مهم: ضع UID الخاص بك هنا بعد أول د�
     if(!db||!name)return;
     var nw=Date.now();if(nw-lastPost<1500){statusEl.textContent='على مهلك، انتظر ثانية.';setTimeout(function(){statusEl.textContent='';},1800);return;}lastPost=nw;
     if(mutes[myId]&&!canMod()){statusEl.textContent='ما تكدر ترسل، أنت '+(mutes[myId].type==='ban'?'محظور':'مكتوم')+'.';return;}
-    var doc={name:name,uid:myId,av:avatar,text:text,img:img||'',t:Date.now()};
-    db.collection('messages').add(doc).catch(function(){statusEl.textContent='ما قدرت أرسل. تأكد أن عندك صلاحية الكتابة.';});
+    var doc={name:name,uid:myId,av:avatar,text:text,img:img||'',t:Date.now()};if(replyTo)doc.reply={name:replyTo.name,text:replyTo.text};
+    db.collection('messages').add(doc).then(function(){replyTo=null;$('replyStrip').hidden=true;}).catch(function(){statusEl.textContent='ما قدرت أرسل. تأكد أن عندك صلاحية الكتابة.';});
   }
+  $('cancelReply').onclick=function(){replyTo=null;$('replyStrip').hidden=true;};
   $('chat').addEventListener('submit',function(e){
     e.preventDefault();var v=txt.value.trim();if(!v)return;txt.value='';post(v,'');
   });
   function rk(r){return RK[r]||0;}
   function addActs(an,id,m){
+    function mk(t,ti,fn,cls){var b=document.createElement('button');b.type='button';b.className=cls||'del';b.textContent=t;b.title=ti;b.onclick=fn;an.appendChild(b);return b;}
+    mk('↩','رد على الرسالة',function(){replyTo={name:String(m.name||'عضو'),text:String(m.text||'[صورة]').slice(0,180)};$('replyLabel').textContent='الرد على '+replyTo.name+': '+replyTo.text;$('replyStrip').hidden=false;txt.focus();});
+    if(m.text)mk('نسخ','نسخ الرسالة',function(){var v=String(m.text);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){statusEl.textContent='تم نسخ الرسالة';setTimeout(function(){statusEl.textContent='';},1400);}).catch(function(){statusEl.textContent='تعذر النسخ من هذا المتصفح';});}else{var ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');statusEl.textContent='تم نسخ الرسالة';}catch(e){}ta.remove();}},'del');
     var me=rk(myRole());if(me<1)return;
-    function mk(t,ti,fn){var b=document.createElement('button');b.type='button';b.className='del';b.textContent=t;b.title=ti;b.onclick=fn;an.appendChild(b);}
     mk('✕','حذف',function(){db.collection('messages').doc(id).delete().catch(function(){statusEl.textContent='ما قدرت أحذف.';});});
     var other=m.uid&&m.uid!==myId&&me>rk(roles[m.uid]);
     if(other&&!mutes[m.uid])mk('🔇','كتم '+(m.name||''),function(){setMod(m.uid,String(m.name||'مجهول'),'mute');});
@@ -459,6 +487,8 @@ var OWNER_UID = ""; // مهم: ضع UID الخاص بك هنا بعد أول د�
   $('lightClose').onclick=closeImage;$('lightbox').onclick=function(e){if(e.target===this)closeImage();};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeImage();});
   $('search').addEventListener('input',function(){searchTerm=this.value.trim().toLowerCase();render(lastDocs,true);});
+  list.addEventListener('scroll',function(){nearBottom=list.scrollHeight-list.scrollTop-list.clientHeight<100;$('toLatest').hidden=nearBottom;});
+  $('toLatest').onclick=function(){list.scrollTo({top:list.scrollHeight,behavior:'smooth'});$('toLatest').hidden=true;};
   refreshMe();showJoin(!name);
   var timer=setTimeout(function(){statusEl.textContent='الاتصال بطيء أو غير متاح. تأكد من إعدادات Firebase.';},10000);
   (async function(){
