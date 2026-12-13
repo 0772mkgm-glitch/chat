@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v3 -->
+<!-- v9 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -173,6 +173,12 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 .locked header,.locked #list,.locked .bar,.locked #newb,.locked #status{display:none!important}
 .gbox{width:100%;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
 .gbox b{font-family:var(--k);font-size:36px;color:var(--ink)}
+.msg a{color:#1a56c9;text-decoration:underline;word-break:break-all;direction:ltr;unicode-bidi:plaintext}
+.gbox .gh{font-size:13px;color:var(--muted)}
+.gbox .ig{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border:1px solid rgba(0,0,0,.12);border-radius:999px;text-decoration:none;color:inherit;background:rgba(255,255,255,.6)}
+.gbox .igp{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;overflow:hidden;flex:none}
+.gbox .igp img{width:100%;height:100%;object-fit:cover}
+.gbox .igt{font-size:15px;font-weight:600;direction:ltr}
 .gbox p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
 #gin{width:100%;flex:none;text-align:center;letter-spacing:2px;font-size:18px}
 #gerr{min-height:20px;font-size:13px;color:#b3261e}
@@ -185,7 +191,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 </style>
 </head>
 <body class="locked">
-<div id="gate"><div class="gbox"><b>أولاد محمد</b><p>اكتب المعرّف اللي أعطاك إياه المدير حتى تدخل الدردشة.</p><input type="text" id="gin" placeholder="المعرّف" autocomplete="off" autocapitalize="characters"><button id="gbtn" type="button">دخول</button><div id="gerr"></div></div></div>
+<div id="gate"><div class="gbox"><b>أولاد محمد</b><p>اكتب المعرّف اللي أعطاك إياه المدير حتى تدخل الدردشة.</p><input type="text" id="gin" placeholder="المعرّف" autocomplete="off" autocapitalize="characters"><button id="gbtn" type="button">دخول</button><div id="gerr"></div><p class="gh">إذا واجهت مشكلة راسل المدير على انستكرام</p><a class="ig" href="https://www.instagram.com/q.gq.g?knvt=b3k5MmJ4MmR5Y2Fx" target="_blank" rel="noopener noreferrer"><span class="igp"><img alt="" src="data:image/jpeg;base64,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"></span><span class="igt">@q.gq.g</span></a></div></div>
 <header>
   <div class="top">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ecd8" stroke="#c9a24b" stroke-width="2"/><g transform="translate(32 32)"><rect x="-17" y="-17" width="34" height="34" rx="5" fill="#1d3f94"/><rect x="-17" y="-17" width="34" height="34" rx="5" fill="#1d3f94" transform="rotate(45)"/><circle r="11.5" fill="#14285f" stroke="#e8d08a" stroke-width="1.5"/></g><text x="32" y="40" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="22" font-weight="700" fill="#f0d98c">م</text></svg>
@@ -218,7 +224,6 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
     <div class="field">
       <button class="ic" id="emoBtn" type="button" title="إيموجي">😀</button>
       <input type="text" id="txt" maxlength="500" placeholder="اكتب رسالة..." autocomplete="off">
-      <button class="ic" id="imgBtn" type="button" title="أرسل صورة أو فيديو (مشاهدة مرة وحدة)">🖼️</button>
     </div>
     <button id="send" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
   </form>
@@ -251,8 +256,14 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     else{el.textContent=(nm||'؟').trim().charAt(0)||'؟';el.style.background=colorFor(nm||'');}
   }
   function refreshMe(){who.textContent=name||'الاسم';paintAv(avMini,avatar,name);}
+  function isMgr(){return !!me&&me.role==='manager';}
+  function badInfo(t){
+    t=String(t||'');
+    return /(?:https?:\/\/|www\.|\bt\.me\b|\bwa\.me\b)/i.test(t)||/[^\s.]\.(?:com|net|org|info|biz|me|io|co|app|ly|gg|tv|xyz|link|site|online|store|shop|live|club|cc|ws|to|tk|ml|ga|cf|gl|im|ai|dev|iq|ae|sa|eg|kw|sy|jo|ir|tr|uk|us|de|fr|ru|cn|in|be|st|vc|fm|so|ug|pw|top|vip|one|page)(?![A-Za-z0-9])/i.test(t)||/[@＠]\s*[A-Za-z0-9_.\u0600-\u06FF]{2,}/.test(t)||/(?:[0-9\u0660-\u0669\u06F0-\u06F9][\s\-.()_*\u200c\u200d]*){7,}/.test(t);
+  }
+  var NOINFO='ممنوع تكتب رابط أو معرّف (@) أو رقم هاتف.';
   function showJoin(show){joinEl.hidden=!show;chatBar.hidden=show||!name;if(show){nickEl.value=name;nickEl.focus();}}
-  function save(){var v=nickEl.value.trim();if(!v)return;name=v;ls('gc_name',name);refreshMe();showJoin(false);txt.focus();beat();}
+  function save(){var v=nickEl.value.trim();if(!v)return;if(!isMgr()&&badInfo(v)){flash(NOINFO);return;}name=v;ls('gc_name',name);refreshMe();showJoin(false);txt.focus();beat();}
   $('joinBtn').onclick=save;
   nickEl.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();save();}});
   $('nameBtn').onclick=function(){showJoin(joinEl.hidden);};
@@ -277,7 +288,6 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var f=this.files[0];this.value='';if(!f)return;
     shrink(f,96,0.8,function(d){avatar=d;ls('gc_av',d);refreshMe();beat();if(lastDocs)render(lastDocs);shrink(f,360,0.85,function(h){avatarHi=h;ls('gc_avh',h);saveProf();},200000);});
   };
-  $('imgBtn').onclick=function(){$('imgFile').click();};
   var toastEl=document.createElement('div');toastEl.id='toast';toastEl.hidden=true;document.body.appendChild(toastEl);
   function note(t){toastEl.textContent=t;toastEl.hidden=!t;}
   function flash(t){note(t);setTimeout(function(){if(toastEl.textContent===t)note('');},4500);}
@@ -339,7 +349,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     b.onclick=function(){txt.value+=e;txt.focus();};emo.appendChild(b);
   });
   function smImg(k,big){var i=document.createElement('img');i.className='sm'+(big?' big':'');i.src=SM[k];i.alt=':'+k+':';i.draggable=false;return i;}
-  function fillMsg(el,text){
+  function fillMsg0(el,text){
     var parts=text.split(/(:[A-Za-z0-9_]+:)/),hit=parts.filter(function(p){return p&&/^:[A-Za-z0-9_]+:$/.test(p)&&SM[p.slice(1,-1)];});
     if(!hit.length){fillEmo(el,text);return;}
     var only=hit.length<=3&&parts.every(function(p){return !p||!p.trim()||(/^:[A-Za-z0-9_]+:$/.test(p)&&SM[p.slice(1,-1)]);});
@@ -351,6 +361,23 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     });
     if(only)el.classList.add('bigemo');
   }
+  function linkify(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[],n;
+    while((n=w.nextNode()))ns.push(n);
+    ns.forEach(function(t){
+      var v=t.nodeValue;if(!/https?:\/\//i.test(v))return;
+      var re=/https?:\/\/[^\s<>"']+/gi,last=0,m,f=document.createDocumentFragment();
+      while((m=re.exec(v))){
+        var u=m[0].replace(/[.,;:!?)\]،؛؟]+$/,'');
+        if(m.index>last)f.appendChild(document.createTextNode(v.slice(last,m.index)));
+        var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer nofollow';a.textContent=u;f.appendChild(a);
+        last=m.index+u.length;re.lastIndex=last;
+      }
+      if(last<v.length)f.appendChild(document.createTextNode(v.slice(last)));
+      t.parentNode.replaceChild(f,t);
+    });
+  }
+  function fillMsg(el,text){fillMsg0(el,text);linkify(el);}
   Object.keys(SM).forEach(function(k){
     var b=document.createElement('button');b.type='button';b.appendChild(smImg(k,false));
     b.onclick=function(){txt.value+=':'+k+':';txt.focus();};emo.appendChild(b);
@@ -410,7 +437,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var mine=m.uid===myId,row=document.createElement('div');row.className='row'+(mine?' mine':'');
     var a=document.createElement('span'),pa=profiles[m.uid]&&isImg(profiles[m.uid].av)?profiles[m.uid].av:m.av;if(mine&&isImg(avatar))pa=avatar;var useMe=mine&&!isImg(pa);a.className='av big'+(useMe?' me':'');if(!useMe)paintAv(a,pa,m.name);
     a.onclick=function(){if(hz)return;openProfile(m.uid,m.name,m.av,m.pid);};
-    var wrap=document.createElement('div');wrap.className='col';var un=document.createElement('span');un.className='un';un.textContent=(BADGE[rolOf(m.pid)]||'')+String(m.name||'مجهول');wrap.appendChild(un);wrap.appendChild(node);if(m.id&&canMod(m.pid)){var dl=document.createElement('button');dl.type='button';dl.className='mdel';dl.textContent='🗑';dl.onclick=function(){delMsg(m);};wrap.appendChild(dl);}row.appendChild(a);row.appendChild(wrap);
+    var wrap=document.createElement('div');wrap.className='col';var un=document.createElement('span');un.className='un';un.textContent=(BADGE[rolOf(m.pid)]||'')+String(m.name||'مجهول');wrap.appendChild(un);wrap.appendChild(node);if(m.id&&(m.pid?canMod(m.pid):rk(me.role)>=1)){var dl=document.createElement('button');dl.type='button';dl.className='mdel';dl.textContent='🗑';dl.onclick=function(){delMsg(m);};wrap.appendChild(dl);}row.appendChild(a);row.appendChild(wrap);
     var ln=document.createElement('div');ln.className='line'+(mine?' mine':'');
     var tm=document.createElement('span');tm.className='t';tm.textContent=m.t?fmt(m.t):'';
     ln.appendChild(row);ln.appendChild(tm);list.appendChild(ln);
@@ -460,7 +487,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     db.collection('messages').add(doc).catch(function(){statusEl.textContent='ما قدرت أرسل. تأكد أن عندك صلاحية الكتابة.';});
   }
   $('chat').addEventListener('submit',function(e){
-    e.preventDefault();var v=txt.value.trim();if(!v)return;txt.value='';post(v,'');
+    e.preventDefault();var v=txt.value.trim();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}txt.value='';post(v,'');
   });
   var profiles={},pfEl=$('prof');
   function saveProf(){if(!db||!name)return;db.collection('profiles').doc(myId).set({bio:bioOf(myId),name:name,av:avatar,avh:avatarHi||'',t:Date.now()}).catch(function(){});}
@@ -473,7 +500,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     if(mine){
       var t=document.createElement('textarea');t.id='bioIn';t.maxLength=150;t.rows=3;t.placeholder='اكتب نبذة عنك...';t.value=bioOf(uid);box.appendChild(t);
       var b=document.createElement('button');b.type='button';b.textContent='حفظ';
-      b.onclick=function(){if(!db)return;db.collection('profiles').doc(myId).set({bio:t.value.trim().slice(0,150),name:name||nm,av:avatar,avh:avatarHi||'',t:Date.now()}).then(function(){pfEl.hidden=true;}).catch(function(){statusEl.textContent='ما قدرت أحفظ النبذة.';});};
+      b.onclick=function(){if(!db)return;if(!isMgr()&&badInfo(t.value)){flash(NOINFO);return;}db.collection('profiles').doc(myId).set({bio:t.value.trim().slice(0,150),name:name||nm,av:avatar,avh:avatarHi||'',t:Date.now()}).then(function(){pfEl.hidden=true;}).catch(function(){statusEl.textContent='ما قدرت أحفظ النبذة.';});};
       box.appendChild(b);
     }else{
       var bi=bioOf(uid),p=document.createElement('div');p.className='pfb'+(bi?'':' no');p.textContent=bi||'ما كتب نبذة بعد.';box.appendChild(p);
