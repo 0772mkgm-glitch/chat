@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v26 -->
+<!-- v27 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -231,7 +231,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
         <button class="mi" id="rulesBtn" type="button"><span>📋</span><span>قوانين الدردشة</span></button>
         <button class="mi" id="idsBtn" type="button" hidden><span>🔑</span><span>المعرّفات</span></button>
         <button class="mi" id="logBtn" type="button" hidden><span>📜</span><span>سجل الإشراف</span></button>
-        <div style="text-align:center;font-size:11px;opacity:.6">v26</div>
+        <div style="text-align:center;font-size:11px;opacity:.6">v27</div>
       </div>
     </div>
   </div>
@@ -558,6 +558,14 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
       mb.onclick=function(){var b=db.batch(),r=db.collection('muted').doc(pid),was=!!muted[pid];if(was)b.delete(r);else b.set(r,{t:Date.now(),by:me.pid});logAct(b,was?'unmute':'mute',{target:pid,targetName:String(nm||'')});b.commit().then(function(){pfEl.hidden=true;}).catch(function(){flash('ما قدرت.');});};box.appendChild(mb);
       if(rk(me.role)>=2&&(me.role==='manager'||rolOf(pid)==='member')){var bb=document.createElement('button');bb.type='button';bb.textContent='⛔ حظر وإلغاء المعرّف';
         bb.onclick=function(){if(!confirm('حظر '+nm+' وإلغاء معرّفه نهائياً؟'))return;banUser(pid,nm).then(function(){pfEl.hidden=true;flash('انحظر.');}).catch(function(){flash('ما قدرت.');});};box.appendChild(bb);}
+    }
+    var mm=pid&&members[pid];
+    if(mm&&mm.tag){var tg=document.createElement('div');tg.style.cssText='font-size:12px;font-weight:600;color:var(--gold);border:1px solid var(--gold);border-radius:12px;padding:1px 12px;flex:none';tg.textContent=String(mm.tag);box.insertBefore(tg,box.firstChild);}
+    if(mm&&me.role==='manager'){
+      var ti=document.createElement('input');ti.type='text';ti.maxLength=25;ti.placeholder='اسم يظهر أعلى بروفايله';ti.value=String(mm.tag||'');box.appendChild(ti);
+      var tb=document.createElement('button');tb.type='button';tb.textContent='🏷️ حفظ الاسم';
+      tb.onclick=function(){db.collection('members').doc(pid).update({tag:ti.value.trim().slice(0,25)}).then(function(){pfEl.hidden=true;flash('انحفظ.');}).catch(function(){flash('ما قدرت.');});};
+      box.appendChild(tb);
     }
     pfEl.hidden=false;
   }
