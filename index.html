@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v13 -->
+<!-- v17 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -182,14 +182,20 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 .gbox p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
 #gin{width:100%;flex:none;text-align:center;letter-spacing:2px;font-size:18px}
 #gerr{min-height:20px;font-size:13px;color:#b3261e}
-.avw{position:relative;display:inline-flex;flex:none;margin-bottom:8px}
+.avw{position:relative;display:inline-flex;flex:none;margin-bottom:12px}
 .avw.nol{margin-bottom:0}
 .avw .av{border:3px solid var(--rc)!important;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--rc2),0 3px 8px rgba(0,0,0,.4)!important}
-.avw .rl{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;line-height:1.5;padding:0 8px;border-radius:10px;background:var(--rc);color:#fff;border:1.5px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);font-family:-apple-system,system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;pointer-events:none;z-index:4}
+.avw .rl{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:8px;font-weight:700;line-height:1.5;padding:0 6px;border-radius:8px;background:var(--rc);color:#fff;border:1px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4);font-family:-apple-system,system-ui,"Segoe UI",Roboto,"Noto Sans Arabic",Tahoma,sans-serif;pointer-events:none;z-index:4}
 .avw.rk-police{--rc:#1f5fd0;--rc2:#7fb0ff}
-.avw.rk-general{--rc:#b8860b;--rc2:#f2d06b}
-.avw.rk-manager{--rc:#a3123a;--rc2:#e98aa6}
+.avw.rk-police-f{--rc:#e0529c;--rc2:#f8add2}
+.avw.rk-general{--rc:#c62828;--rc2:#ff9a92}
+.avw.rk-manager{--rc:#111;--rc2:#777}
+.avw.rk-member{--rc:#111;--rc2:#777}
 .avw.nol .av{border-width:2px!important}
+.igc{display:flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.12);text-decoration:none;color:inherit;flex:none}
+.igcp{width:24px;height:24px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);display:inline-flex;flex:none}
+.igcp img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:#fff}
+.igct{font-size:10.5px;font-weight:600;direction:ltr;color:var(--ink);white-space:nowrap}
 .mh{position:relative;display:flex;max-width:100%}
 .mdel{position:absolute;top:-9px;left:-9px;width:24px;height:24px;padding:0;border-radius:50%;background:#c0392b;color:#fff;font-size:13px;line-height:24px;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);z-index:3;display:flex;align-items:center;justify-content:center}
 .row.mine .mdel{left:auto;right:-9px}
@@ -206,6 +212,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
   <div class="top">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ecd8" stroke="#c9a24b" stroke-width="2"/><g transform="translate(32 32)"><rect x="-17" y="-17" width="34" height="34" rx="5" fill="#1d3f94"/><rect x="-17" y="-17" width="34" height="34" rx="5" fill="#1d3f94" transform="rotate(45)"/><circle r="11.5" fill="#14285f" stroke="#e8d08a" stroke-width="1.5"/></g><text x="32" y="40" text-anchor="middle" font-family="Aref Ruqaa,serif" font-size="22" font-weight="700" fill="#f0d98c">م</text></svg>
     <div class="ttl"><b>أولاد محمد</b></div>
+    <a class="igc" href="https://www.instagram.com/q.gq.g?knvt=b3k5MmJ4MmR5Y2Fx" target="_blank" rel="noopener noreferrer" title="انستكرام المدير"><span class="igcp"><img alt="" src="data:image/jpeg;base64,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"></span><span class="igct">@q.gq.g</span></a>
     <div class="tools">
       <button class="ibtn gear" id="gear" type="button" title="الإعدادات" aria-label="الإعدادات">⋮</button>
       <div class="menu" id="menu" hidden>
@@ -213,6 +220,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
         <button class="mi" id="avBtn" type="button"><span class="av" id="avMini">؟</span><span>تغيير الصورة</span></button>
         <button class="mi" id="nameBtn" type="button"><span>👤</span><span>الاسم: <b id="who">الاسم</b></span></button>
         <button class="mi" id="bioBtn" type="button"><span>✍️</span><span>نبذتي</span></button>
+        <button class="mi" id="rulesBtn" type="button"><span>📋</span><span>قوانين الدردشة</span></button>
         <button class="mi" id="idsBtn" type="button" hidden><span>🔑</span><span>المعرّفات</span></button>
         <button class="mi" id="logBtn" type="button" hidden><span>📜</span><span>سجل الإشراف</span></button>
       </div>
@@ -269,10 +277,11 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
   var TT={police:['شرطي','شرطية'],general:['جنرال','جنرالة'],manager:['مدير','مديرة']};
   function titleOf(r,g){var t=TT[r];return t?t[g==='f'?1:0]:'';}
   function framed(av,pid,lab){
-    var u=pid&&members[pid],r=u&&u.role;
-    if(!r||!TT[r])return av;
-    var w=document.createElement('span');w.className='avw rk-'+r+(lab?'':' nol');w.appendChild(av);
-    if(lab){var l=document.createElement('span');l.className='rl';l.textContent=titleOf(r,u.g);w.appendChild(l);}
+    var u=pid&&members[pid];
+    if(!u)return av;
+    var r=TT[u.role]?u.role:'member',fm=(r==='police'&&u.g==='f')?'-f':'';
+    var w=document.createElement('span');w.className='avw rk-'+r+fm+((lab&&r!=='member')?'':' nol');w.appendChild(av);
+    if(lab&&r!=='member'){var l=document.createElement('span');l.className='rl';l.textContent=titleOf(r,u.g);w.appendChild(l);}
     return w;
   }
   function isMgr(){return !!me&&me.role==='manager';}
@@ -605,6 +614,13 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     };
     pfEl.hidden=false;drawIds();
   }
+  $('rulesBtn').onclick=function(){
+    var box=$('pfbox');box.textContent='';
+    var t=document.createElement('b');t.className='pfn';t.textContent='📜 قوانين دردشة أولاد محمد';box.appendChild(t);
+    var p=document.createElement('div');p.className='pfb';p.style.cssText='text-align:start;max-height:60vh;overflow-y:auto';
+    p.textContent=['ممنوع ترسل أي معرّف أو رقم أو رابط، واللي يخالف يتعرض للحظر 🚫','الاحترام واجب، وممنوع السب والإهانة.','ممنوع الكلام الطائفي أو العنصري أو السياسي اللي يسوي مشاكل.','ممنوع أي كلام أو صورة خادشة للحياء.','ممنوع التحرش أو مضايقة أي شخص.','ممنوع تنتحل اسم أو صورة شخص ثاني.','ممنوع الإزعاج وتكرار الرسائل.','لا تنطي معرّف دخولك لأي أحد.','إذا واجهتك مشكلة راسل المدير، ولا ترد على الإساءة بإساءة.','ممنوع تخلي اسمك أو صورتك هنا نفس اللي على انستكرام، لأنه يعرضك للحظر 🚫'].map(function(x,i){return (i+1)+'. '+x;}).join('\n')+'\n\n⚠️ المخالف يتعرض للكتم أو الحظر حسب المخالفة.\nنورتونا ❤️';box.appendChild(p);
+    pfEl.hidden=false;
+  };
   $('idsBtn').onclick=openIds;
   function startApp(){
     if(started)return;started=true;document.body.classList.remove('locked');
@@ -643,4 +659,3 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
 </script>
 </body>
 </html>
-
