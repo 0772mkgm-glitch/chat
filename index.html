@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v17 -->
+<!-- v18 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -557,7 +557,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
   refreshMe();showJoin(!name);
   var timer=setTimeout(function(){statusEl.textContent='الاتصال بطيء أو غير متاح. تأكد أنك مسجل دخول.';},10000);
   var FB=window.FIREBASE_CONFIG,started=false,me={pid:'',role:'member'},members={},muted={},idList=null;
-  var RANK={member:0,police:1,general:2,manager:3},BADGE={police:'👮 ',general:'⭐ ',manager:'👑 '},RL={member:'عضو',police:'شرطي',general:'جنرال',manager:'مدير'};
+  var RANK={member:0,police:1,general:2,manager:3},BADGE={},RL={member:'عضو',police:'شرطي',general:'جنرال',manager:'مدير'};
   function rk(r){return RANK[r]||0;}
   function rolOf(p){return members[p]?members[p].role||'member':'member';}
   function canMod(p){return !!p&&p!==me.pid&&rk(me.role)>=1&&rk(me.role)>rk(rolOf(p));}
