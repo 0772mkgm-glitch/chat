@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v24 -->
+<!-- v26 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -231,6 +231,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
         <button class="mi" id="rulesBtn" type="button"><span>📋</span><span>قوانين الدردشة</span></button>
         <button class="mi" id="idsBtn" type="button" hidden><span>🔑</span><span>المعرّفات</span></button>
         <button class="mi" id="logBtn" type="button" hidden><span>📜</span><span>سجل الإشراف</span></button>
+        <div style="text-align:center;font-size:11px;opacity:.6">v26</div>
       </div>
     </div>
   </div>
@@ -524,7 +525,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     db.collection('messages').add(doc).catch(function(){statusEl.textContent='ما قدرت أرسل. تأكد أن عندك صلاحية الكتابة.';});
   }
   $('chat').addEventListener('submit',function(e){
-    e.preventDefault();txt.blur();var v=txt.value.trim();txt.focus();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}txt.blur();txt.value='';txt.focus();post(v,'');
+    e.preventDefault();var v=txt.value.trim();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}var nx=txt.cloneNode(false);nx.removeAttribute('value');nx.value='';txt.replaceWith(nx);txt=nx;nx.focus();post(v,'');
   });
   var profiles={},pfEl=$('prof');
   function saveProf(){if(!db||!name)return;db.collection('profiles').doc(myId).set({bio:bioOf(myId),name:name,av:avatar,avh:avatarHi||'',pid:me.pid||'',t:Date.now()}).catch(function(){});}
@@ -654,7 +655,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var pr=profiles[m.uid],ig=document.querySelector('.igc img'),pic=pr&&isImg(pr.avh)?pr.avh:pr&&isImg(pr.av)?pr.av:isImg(m.av)?m.av:ig?ig.src:'';
     var nick=String((pr&&pr.name)||m.name||'المدير'),u=members[m.pid];
     paintAv($('alrtPic'),pic,nick);$('alrtName').textContent=nick;$('alrtRole').textContent=u&&u.g==='f'?'مديرة الدردشة':'مدير الدردشة';
-    fillMsg($('alrtText'),m.text);
+    $('alrtText').textContent='';fillMsg($('alrtText'),m.text);
   }
   function watchAlerts(){
     db.collection('alerts').where('to','==',me.pid).onSnapshot(function(sn){alerts=sn.docs.map(function(d){var x=d.data();return {id:d.id,text:String(x.text||''),t:x.t,name:String(x.name||'المدير'),av:x.av,pid:x.pid||'',uid:x.uid||''};}).sort(function(a,b){return a.t-b.t;});drawAlert();},function(){setTimeout(watchAlerts,5000);});
