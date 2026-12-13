@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v20 -->
+<!-- v23 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -77,7 +77,7 @@ button.ic,.ibtn,#emo button{padding-inline:6px}
 #send{width:42px;height:42px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none}
 #send svg{width:20px;height:20px;transform:scaleX(-1)}
 #prof{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-#pfbox{background:var(--hd);color:var(--ink);width:100%;max-width:420px;border-radius:22px 22px 0 0;border-top:2px solid var(--gold);padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#pfbox{max-height:90vh;overflow-y:auto;background:var(--hd);color:var(--ink);width:100%;max-width:420px;border-radius:22px 22px 0 0;border-top:2px solid var(--gold);padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .pfav{width:84px;height:84px;font-size:34px;cursor:default;border:3px solid var(--gold);box-shadow:0 3px 8px rgba(60,45,15,.35)}
 .pfn{font-family:var(--k);font-size:24px;font-weight:700}
 .pfb{font-size:14px;line-height:1.7;max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
@@ -203,9 +203,12 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 .idr .l{flex:1;text-align:start}
 #alrt{position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
 #alrt[hidden]{display:none}
-#alrt>div{width:100%;max-width:380px;max-height:80vh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:16px}
-#alrtMsg{width:100%}
-#alrtMsg .row{transform:none;max-width:100%}
+#alrt>div{width:100%;max-width:340px;max-height:85vh;overflow-y:auto;background:linear-gradient(180deg,#1b2a52,#101a35);color:#fff;border:2px solid #d8b45a;border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:26px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#alrtPic{width:92px;height:92px;flex:none;border-radius:50%;border:3px solid #d8b45a;background-size:cover;background-position:center}
+#alrtName{font-size:22px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+#alrtRole{font-size:12px;color:#d8b45a;margin-top:-10px}
+#alrtText{width:100%;background:#fbf6e8;color:#1b2a52;border-radius:18px;padding:18px 16px;font-size:20px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+#alrtOk{width:100%}
 .idl{width:100%;max-height:40vh;overflow:auto}
 #pfbox select{width:100%;padding:9px;border-radius:14px;border:1.5px solid var(--gold);background:var(--paper);color:var(--pt);font:inherit}
 .lg{width:100%;padding:7px 0;border-bottom:1px solid rgba(201,162,75,.4);font-size:13px;text-align:start;overflow-wrap:anywhere}.lg img{max-width:100%;max-height:120px;border-radius:8px;display:block;margin-top:4px}.lg i{display:block;color:var(--muted);font-style:normal;font-size:11px}
@@ -252,7 +255,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
   </form>
 </div>
 <div id="prof" hidden><div id="pfbox"></div></div>
-<div id="alrt" hidden><div><div id="alrtMsg"></div><button id="alrtOk" type="button">تم</button></div></div>
+<div id="alrt" hidden><div><div id="alrtPic"></div><div id="alrtName"></div><div id="alrtRole">مدير الدردشة</div><div id="alrtText"></div><button id="alrtOk" type="button">تم</button></div></div>
 <input type="file" id="avFile" accept="image/*" hidden>
 <input type="file" id="imgFile" accept="image/*,video/*" hidden>
 <script>
@@ -541,6 +544,14 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
       var bi=bioOf(uid),p=document.createElement('div');p.className='pfb'+(bi?'':' no');p.textContent=bi||'ما كتب نبذة بعد.';box.appendChild(p);
     }
     if(!mine&&me.role==='manager'&&pid&&pid!==me.pid&&members[pid]){var sm=document.createElement('button');sm.type='button';sm.textContent='✉️ رسالة خاصة';sm.onclick=function(){openSend(pid,nm);};box.appendChild(sm);}
+    if(!mine&&me.role==='manager'&&pid&&pid!==me.pid&&members[pid]&&rolOf(pid)!=='manager'){
+      ['member','police','general'].forEach(function(role){
+        if(role===rolOf(pid))return;
+        var rb=document.createElement('button');rb.type='button';rb.textContent='تحويل إلى '+(titleOf(role,members[pid].g)||(members[pid].g==='f'?'عضوة':'عضو'));
+        rb.onclick=function(){db.collection('members').doc(pid).update({role:role}).then(function(){pfEl.hidden=true;flash('تغيرت الرتبة.');}).catch(function(){flash('ما قدرت.');});};
+        box.appendChild(rb);
+      });
+    }
     if(!mine&&canMod(pid)){
       var mb=document.createElement('button');mb.type='button';mb.textContent=muted[pid]?'🔊 فك الكتم':'🔇 كتم';
       mb.onclick=function(){var b=db.batch(),r=db.collection('muted').doc(pid),was=!!muted[pid];if(was)b.delete(r);else b.set(r,{t:Date.now(),by:me.pid});logAct(b,was?'unmute':'mute',{target:pid,targetName:String(nm||'')});b.commit().then(function(){pfEl.hidden=true;}).catch(function(){flash('ما قدرت.');});};box.appendChild(mb);
@@ -634,20 +645,19 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var t=document.createElement('b');t.className='pfn';t.textContent='رسالة إلى '+String(nm||'');box.appendChild(t);
     var x=document.createElement('textarea');x.id='bioIn';x.maxLength=300;x.rows=4;x.placeholder='اكتب رسالتك...';box.appendChild(x);
     var b=document.createElement('button');b.type='button';b.textContent='إرسال';
-    b.onclick=function(){var v=x.value.trim();if(!v)return;b.disabled=true;db.collection('alerts').doc().set({to:pid,text:v,t:Date.now(),name:name||'المدير',av:avatar||'',pid:me.pid}).then(function(){pfEl.hidden=true;flash('انرسلت.');}).catch(function(){b.disabled=false;flash('ما انرسلت.');});};
+    b.onclick=function(){var v=x.value.trim();if(!v)return;b.disabled=true;db.collection('alerts').doc().set({to:pid,text:v,t:Date.now(),name:name||'المدير',av:avatar||'',uid:myId,pid:me.pid}).then(function(){pfEl.hidden=true;flash('انرسلت.');}).catch(function(){b.disabled=false;flash('ما انرسلت.');});};
     box.appendChild(b);pfEl.hidden=false;
   }
   var alerts=[];
   function drawAlert(){
-    var m=alerts[0],box=$('alrtMsg');$('alrt').hidden=!m;box.textContent='';if(!m)return;
-    var ln=document.createElement('div');ln.className='line';var row=document.createElement('div');row.className='row';
-    var a=document.createElement('span');a.className='av big';paintAv(a,m.av,m.name);
-    var col=document.createElement('div');col.className='col';var un=document.createElement('span');un.className='un';un.textContent=m.name;
-    var el=document.createElement('div');el.className='msg';fillMsg(el,m.text);
-    col.appendChild(un);col.appendChild(el);row.appendChild(framed(a,m.pid,true));row.appendChild(col);ln.appendChild(row);box.appendChild(ln);
+    var m=alerts[0];$('alrt').hidden=!m;if(!m)return;
+    var pr=profiles[m.uid],ig=document.querySelector('.igc img'),pic=pr&&isImg(pr.avh)?pr.avh:pr&&isImg(pr.av)?pr.av:isImg(m.av)?m.av:ig?ig.src:'';
+    var nick=String((pr&&pr.name)||m.name||'المدير'),u=members[m.pid];
+    paintAv($('alrtPic'),pic,nick);$('alrtName').textContent=nick;$('alrtRole').textContent=u&&u.g==='f'?'مديرة الدردشة':'مدير الدردشة';
+    fillMsg($('alrtText'),m.text);
   }
   function watchAlerts(){
-    db.collection('alerts').where('to','==',me.pid).onSnapshot(function(sn){alerts=sn.docs.map(function(d){var x=d.data();return {id:d.id,text:String(x.text||''),t:x.t,name:String(x.name||'المدير'),av:x.av,pid:x.pid||''};}).sort(function(a,b){return a.t-b.t;});drawAlert();},function(){setTimeout(watchAlerts,5000);});
+    db.collection('alerts').where('to','==',me.pid).onSnapshot(function(sn){alerts=sn.docs.map(function(d){var x=d.data();return {id:d.id,text:String(x.text||''),t:x.t,name:String(x.name||'المدير'),av:x.av,pid:x.pid||'',uid:x.uid||''};}).sort(function(a,b){return a.t-b.t;});drawAlert();},function(){setTimeout(watchAlerts,5000);});
   }
   $('alrtOk').onclick=function(){var a=alerts.shift();drawAlert();if(a)db.collection('alerts').doc(a.id).delete().catch(function(){});};
   $('idsBtn').onclick=openIds;
@@ -658,7 +668,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     db.collection('members').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});members=r;if(members[me.pid])me.role=members[me.pid].role||'member';if(me.role==='manager')$('idsBtn').hidden=false;startLog();drawIds();if(lastDocs)render(lastDocs);},bad);
     watchAlerts();
     db.collection('muted').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=1;});muted=r;},function(){});
-    db.collection('profiles').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});profiles=r;if(lastDocs)render(lastDocs);},function(){});
+    db.collection('profiles').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});profiles=r;if(alerts.length)drawAlert();if(lastDocs)render(lastDocs);},function(){});
     db.collection('presence').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});pres=r;renderMem();},function(){});startBeat();
     db.collection('views').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=1;});views=r;if(lastDocs)render(lastDocs);},function(){});
     db.collection('messages').orderBy('t','desc').limit(60).onSnapshot(function(snap){
