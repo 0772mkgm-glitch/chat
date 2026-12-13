@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v11 -->
+<!-- v12 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -396,12 +396,12 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var now=Date.now(),ids=Object.keys(pres).filter(function(u){return pres[u]&&now-pres[u].t<45000;});
     ids.sort(function(a,b){return pres[b].t-pres[a].t;});
     mem.textContent='';
-    ids.forEach(function(u){var q=pres[u],r=document.createElement('button');r.type='button';r.className='mi';var b=document.createElement('span');b.className='av';paintAv(b,q.av,String(q.name||''));var n=document.createElement('span');n.textContent=String(q.name||'مجهول');r.appendChild(b);r.appendChild(n);r.onclick=function(){$('menu').hidden=true;openProfile(u,String(q.name||'مجهول'),q.av);};mem.appendChild(r);});
+    ids.forEach(function(u){var q=pres[u],r=document.createElement('button');r.type='button';r.className='mi';var b=document.createElement('span');b.className='av';paintAv(b,q.av,String(q.name||''));var n=document.createElement('span');n.textContent=String(q.name||'مجهول');r.appendChild(b);r.appendChild(n);r.onclick=function(){$('menu').hidden=true;openProfile(u,String(q.name||'مجهول'),q.av,q.pid);};mem.appendChild(r);});
     if(!ids.length){var e=document.createElement('div');e.className='pfb no';e.style.padding='4px 11px';e.textContent='ما أحد نشط الحين.';mem.appendChild(e);}
     cnt.textContent=ids.length?'('+ids.length+')':'';
   }
   setInterval(renderMem,10000);
-  function beat(){if(!db||!name||document.hidden)return;db.collection('presence').doc(myId).set({name:name,av:avatar,t:Date.now()}).catch(function(){});}
+  function beat(){if(!db||!name||document.hidden)return;db.collection('presence').doc(myId).set({name:name,av:avatar,pid:me.pid||'',t:Date.now()}).catch(function(){});}
   function leave(){if(!db)return;db.collection('presence').doc(myId).delete().catch(function(){});}
   function startBeat(){beat();clearInterval(hbT);hbT=setInterval(beat,15000);}
   document.addEventListener('visibilitychange',function(){if(document.hidden){clearInterval(hbT);leave();}else startBeat();});
@@ -492,9 +492,10 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     e.preventDefault();var v=txt.value.trim();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}txt.value='';post(v,'');
   });
   var profiles={},pfEl=$('prof');
-  function saveProf(){if(!db||!name)return;db.collection('profiles').doc(myId).set({bio:bioOf(myId),name:name,av:avatar,avh:avatarHi||'',t:Date.now()}).catch(function(){});}
+  function saveProf(){if(!db||!name)return;db.collection('profiles').doc(myId).set({bio:bioOf(myId),name:name,av:avatar,avh:avatarHi||'',pid:me.pid||'',t:Date.now()}).catch(function(){});}
   function bioOf(u){var p=profiles[u];return p&&p.bio?String(p.bio).slice(0,150):'';}
   function openProfile(uid,nm,av,pid){
+    pid=pid||(pres[uid]&&pres[uid].pid)||(profiles[uid]&&profiles[uid].pid)||'';
     var mine=uid===myId;if(mine){nm=name||nm;av=avatar||av;}var hi=mine?avatarHi:(profiles[uid]&&profiles[uid].avh);if(isImg(hi))av=hi;
     var box=$('pfbox');box.textContent='';
     var a=document.createElement('span');a.className='av pfav';paintAv(a,av,String(nm||''));box.appendChild(a);
@@ -502,7 +503,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     if(mine){
       var t=document.createElement('textarea');t.id='bioIn';t.maxLength=150;t.rows=3;t.placeholder='اكتب نبذة عنك...';t.value=bioOf(uid);box.appendChild(t);
       var b=document.createElement('button');b.type='button';b.textContent='حفظ';
-      b.onclick=function(){if(!db)return;if(!isMgr()&&badInfo(t.value)){flash(NOINFO);return;}db.collection('profiles').doc(myId).set({bio:t.value.trim().slice(0,150),name:name||nm,av:avatar,avh:avatarHi||'',t:Date.now()}).then(function(){pfEl.hidden=true;}).catch(function(){statusEl.textContent='ما قدرت أحفظ النبذة.';});};
+      b.onclick=function(){if(!db)return;if(!isMgr()&&badInfo(t.value)){flash(NOINFO);return;}db.collection('profiles').doc(myId).set({bio:t.value.trim().slice(0,150),name:name||nm,av:avatar,avh:avatarHi||'',pid:me.pid||'',t:Date.now()}).then(function(){pfEl.hidden=true;}).catch(function(){statusEl.textContent='ما قدرت أحفظ النبذة.';});};
       box.appendChild(b);
     }else{
       var bi=bioOf(uid),p=document.createElement('div');p.className='pfb'+(bi?'':' no');p.textContent=bi||'ما كتب نبذة بعد.';box.appendChild(p);
