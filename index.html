@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v23 -->
+<!-- v24 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -524,7 +524,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     db.collection('messages').add(doc).catch(function(){statusEl.textContent='ما قدرت أرسل. تأكد أن عندك صلاحية الكتابة.';});
   }
   $('chat').addEventListener('submit',function(e){
-    e.preventDefault();var v=txt.value.trim();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}txt.value='';post(v,'');
+    e.preventDefault();txt.blur();var v=txt.value.trim();txt.focus();if(!v)return;if(!isMgr()){if(badInfo(v)){flash(NOINFO);return;}if(badInfo(name)){flash('غيّر اسمك أول، فيه رابط أو معرّف أو رقم.');showJoin(true);return;}}txt.blur();txt.value='';txt.focus();post(v,'');
   });
   var profiles={},pfEl=$('prof');
   function saveProf(){if(!db||!name)return;db.collection('profiles').doc(myId).set({bio:bioOf(myId),name:name,av:avatar,avh:avatarHi||'',pid:me.pid||'',t:Date.now()}).catch(function(){});}
