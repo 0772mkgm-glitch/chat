@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v2 -->
+<!-- v3 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -495,7 +495,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
   function endDrag(){if(!dn)return;dn=false;list.classList.add('snap');setD(0);}
   window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
   list.addEventListener('contextmenu',function(e){e.preventDefault();});
-  document.addEventListener('copy',function(e){var a=document.activeElement;if(!a||a.tagName!=='INPUT')e.preventDefault();});
+  document.addEventListener('copy',function(e){var a=document.activeElement;if(a&&a.tagName==='INPUT')return;var sl=window.getSelection(),n=sl&&sl.anchorNode;if(n&&n.nodeType===3)n=n.parentNode;if(n&&n.closest&&n.closest('#pfbox'))return;e.preventDefault();});
   var menu=$('menu');$('gear').onclick=function(e){e.stopPropagation();menu.hidden=!menu.hidden;};
   document.addEventListener('click',function(){menu.hidden=true;});
   refreshMe();showJoin(!name);
@@ -551,7 +551,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
       var A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',code='',a=new Uint8Array(10),pid='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
       crypto.getRandomValues(a);a.forEach(function(b){code+=A[b%A.length];});
       sha(code).then(function(h){return Promise.all([db.collection('codes').doc(h).set({pid:pid}),db.collection('members').doc(pid).set({label:nm.value.trim()||'بدون اسم',role:sel.value,t:Date.now()})]);})
-        .then(function(){out.textContent='المعرّف: '+code.replace(/(.{5})(?=.)/,'$1-')+'  (انسخه الآن، ما يظهر مرة ثانية)';nm.value='';}).catch(function(){flash('ما قدرت أنشئ المعرّف.');});
+        .then(function(){out.textContent='المعرّف: '+code.replace(/(.{5})(?=.)/,'$1-')+'  (انسخه الآن، ما يظهر مرة ثانية)';nm.value='';var cb=document.createElement('button');cb.type='button';cb.textContent='نسخ المعرّف';cb.onclick=function(){var done=function(){flash('اننسخ.');};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(function(){flash('ما اننسخ، حدده بإيدك.');});}else{flash('ما اننسخ، حدده بإيدك.');}};out.appendChild(document.createElement('br'));out.appendChild(cb);}).catch(function(){flash('ما قدرت أنشئ المعرّف.');});
     };
     pfEl.hidden=false;drawIds();
   }
