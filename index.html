@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v19 -->
+<!-- v20 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -203,7 +203,9 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 .idr .l{flex:1;text-align:start}
 #alrt{position:fixed;inset:0;z-index:38;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px}
 #alrt[hidden]{display:none}
-#alrt>div{width:100%;max-width:360px;max-height:80vh;overflow-y:auto;background:var(--hd);color:var(--ink);border:2px solid var(--gold);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;text-align:center}
+#alrt>div{width:100%;max-width:380px;max-height:80vh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#alrtMsg{width:100%}
+#alrtMsg .row{transform:none;max-width:100%}
 .idl{width:100%;max-height:40vh;overflow:auto}
 #pfbox select{width:100%;padding:9px;border-radius:14px;border:1.5px solid var(--gold);background:var(--paper);color:var(--pt);font:inherit}
 .lg{width:100%;padding:7px 0;border-bottom:1px solid rgba(201,162,75,.4);font-size:13px;text-align:start;overflow-wrap:anywhere}.lg img{max-width:100%;max-height:120px;border-radius:8px;display:block;margin-top:4px}.lg i{display:block;color:var(--muted);font-style:normal;font-size:11px}
@@ -250,7 +252,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
   </form>
 </div>
 <div id="prof" hidden><div id="pfbox"></div></div>
-<div id="alrt" hidden><div><b>👤 رسالة من المدير</b><div class="pfb" id="alrtTxt"></div><button id="alrtOk" type="button">تم</button></div></div>
+<div id="alrt" hidden><div><div id="alrtMsg"></div><button id="alrtOk" type="button">تم</button></div></div>
 <input type="file" id="avFile" accept="image/*" hidden>
 <input type="file" id="imgFile" accept="image/*,video/*" hidden>
 <script>
@@ -632,11 +634,21 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var t=document.createElement('b');t.className='pfn';t.textContent='رسالة إلى '+String(nm||'');box.appendChild(t);
     var x=document.createElement('textarea');x.id='bioIn';x.maxLength=300;x.rows=4;x.placeholder='اكتب رسالتك...';box.appendChild(x);
     var b=document.createElement('button');b.type='button';b.textContent='إرسال';
-    b.onclick=function(){var v=x.value.trim();if(!v)return;b.disabled=true;db.collection('alerts').doc().set({to:pid,text:v,t:Date.now()}).then(function(){pfEl.hidden=true;flash('انرسلت.');}).catch(function(){b.disabled=false;flash('ما انرسلت.');});};
+    b.onclick=function(){var v=x.value.trim();if(!v)return;b.disabled=true;db.collection('alerts').doc().set({to:pid,text:v,t:Date.now(),name:name||'المدير',av:avatar||'',pid:me.pid}).then(function(){pfEl.hidden=true;flash('انرسلت.');}).catch(function(){b.disabled=false;flash('ما انرسلت.');});};
     box.appendChild(b);pfEl.hidden=false;
   }
   var alerts=[];
-  function drawAlert(){var a=alerts[0];$('alrt').hidden=!a;$('alrtTxt').textContent=a?a.text:'';}
+  function drawAlert(){
+    var m=alerts[0],box=$('alrtMsg');$('alrt').hidden=!m;box.textContent='';if(!m)return;
+    var ln=document.createElement('div');ln.className='line';var row=document.createElement('div');row.className='row';
+    var a=document.createElement('span');a.className='av big';paintAv(a,m.av,m.name);
+    var col=document.createElement('div');col.className='col';var un=document.createElement('span');un.className='un';un.textContent=m.name;
+    var el=document.createElement('div');el.className='msg';fillMsg(el,m.text);
+    col.appendChild(un);col.appendChild(el);row.appendChild(framed(a,m.pid,true));row.appendChild(col);ln.appendChild(row);box.appendChild(ln);
+  }
+  function watchAlerts(){
+    db.collection('alerts').where('to','==',me.pid).onSnapshot(function(sn){alerts=sn.docs.map(function(d){var x=d.data();return {id:d.id,text:String(x.text||''),t:x.t,name:String(x.name||'المدير'),av:x.av,pid:x.pid||''};}).sort(function(a,b){return a.t-b.t;});drawAlert();},function(){setTimeout(watchAlerts,5000);});
+  }
   $('alrtOk').onclick=function(){var a=alerts.shift();drawAlert();if(a)db.collection('alerts').doc(a.id).delete().catch(function(){});};
   $('idsBtn').onclick=openIds;
   function startApp(){
@@ -644,7 +656,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     if(me.role==='manager')$('idsBtn').hidden=false;startLog();
     var bad=function(e){if(e&&e.code==='permission-denied'){ls('gc_code','');location.reload();}};
     db.collection('members').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});members=r;if(members[me.pid])me.role=members[me.pid].role||'member';if(me.role==='manager')$('idsBtn').hidden=false;startLog();drawIds();if(lastDocs)render(lastDocs);},bad);
-    db.collection('alerts').where('to','==',me.pid).onSnapshot(function(sn){alerts=sn.docs.map(function(d){var x=d.data();return {id:d.id,text:String(x.text||''),t:x.t};}).sort(function(a,b){return a.t-b.t;});drawAlert();},function(){});
+    watchAlerts();
     db.collection('muted').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=1;});muted=r;},function(){});
     db.collection('profiles').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});profiles=r;if(lastDocs)render(lastDocs);},function(){});
     db.collection('presence').onSnapshot(function(sn){var r={};sn.docs.forEach(function(d){r[d.id]=d.data();});pres=r;renderMem();},function(){});startBeat();
