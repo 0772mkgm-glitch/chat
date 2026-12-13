@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- v9 -->
+<!-- v10 -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -182,7 +182,7 @@ body::after{content:"♥ حب ♥";color:#c0486a;opacity:.2}
 .gbox p{margin:0;font-size:14px;color:var(--muted);line-height:1.7}
 #gin{width:100%;flex:none;text-align:center;letter-spacing:2px;font-size:18px}
 #gerr{min-height:20px;font-size:13px;color:#b3261e}
-.mdel{background:none;font-size:13px;padding:0 4px;opacity:.55;align-self:center}
+.mdel{background:none;font-size:16px;padding:2px 6px;opacity:.85;align-self:center}
 .idr{display:flex;align-items:center;gap:8px;width:100%;padding:6px 0;border-bottom:1px solid rgba(201,162,75,.4);font-size:13px}
 .idr .l{flex:1;text-align:start}
 .idl{width:100%;max-height:40vh;overflow:auto}
@@ -437,7 +437,7 @@ window.FIREBASE_CONFIG={apiKey:"AIzaSyCSjl8NKv5zMC1e7TeyuwMEa5mxiRrc7QE",authDom
     var mine=m.uid===myId,row=document.createElement('div');row.className='row'+(mine?' mine':'');
     var a=document.createElement('span'),pa=profiles[m.uid]&&isImg(profiles[m.uid].av)?profiles[m.uid].av:m.av;if(mine&&isImg(avatar))pa=avatar;var useMe=mine&&!isImg(pa);a.className='av big'+(useMe?' me':'');if(!useMe)paintAv(a,pa,m.name);
     a.onclick=function(){if(hz)return;openProfile(m.uid,m.name,m.av,m.pid);};
-    var wrap=document.createElement('div');wrap.className='col';var un=document.createElement('span');un.className='un';un.textContent=(BADGE[rolOf(m.pid)]||'')+String(m.name||'مجهول');wrap.appendChild(un);wrap.appendChild(node);if(m.id&&(m.pid?canMod(m.pid):rk(me.role)>=1)){var dl=document.createElement('button');dl.type='button';dl.className='mdel';dl.textContent='🗑';dl.onclick=function(){delMsg(m);};wrap.appendChild(dl);}row.appendChild(a);row.appendChild(wrap);
+    var wrap=document.createElement('div');wrap.className='col';var un=document.createElement('span');un.className='un';un.textContent=(BADGE[rolOf(m.pid)]||'')+String(m.name||'مجهول');wrap.appendChild(un);wrap.appendChild(node);if(m.id&&(m.pid?(isMgr()||canMod(m.pid)):rk(me.role)>=1)){var dl=document.createElement('button');dl.type='button';dl.className='mdel';dl.textContent='🗑';dl.onclick=function(){delMsg(m);};wrap.appendChild(dl);}row.appendChild(a);row.appendChild(wrap);
     var ln=document.createElement('div');ln.className='line'+(mine?' mine':'');
     var tm=document.createElement('span');tm.className='t';tm.textContent=m.t?fmt(m.t):'';
     ln.appendChild(row);ln.appendChild(tm);list.appendChild(ln);
